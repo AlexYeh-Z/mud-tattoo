@@ -1,0 +1,13 @@
+source,shoe,contrast,pair,order,arm,status,near_n,near_mm2,near_top_mm,far_n,far_mm2,far_top_mm,outside_n
+bench,trainer,heel,1,AB,A,,,,,,,,
+bench,trainer,heel,1,AB,B,,,,,,,,
+bench,trainer,heel,2,BA,B,,,,,,,,
+bench,trainer,heel,2,BA,A,,,,,,,,
+bench,trainer,heel,3,BA,B,,,,,,,,
+bench,trainer,heel,3,BA,A,,,,,,,,
+bench,trainer,heel,4,AB,A,,,,,,,,
+bench,trainer,heel,4,AB,B,,,,,,,,
+bench,trainer,heel,5,AB,A,,,,,,,,
+bench,trainer,heel,5,AB,B,,,,,,,,
+bench,trainer,heel,6,BA,B,,,,,,,,
+bench,trainer,heel,6,BA,A,,,,,,,,

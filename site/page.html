@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Mud Tattoo · The splash lab</title>
+<style>@@CSS@@</style>
+</head>
+<body id="top">
+<header>
+<a class="brand" href="#top" aria-label="Mud Tattoo">
+<svg width="56" height="44" viewBox="0 0 56 44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+<path d="M7 23l4-13c5 4 9 6 15 5l4-2 9 12 10 5q4 2 3 7l-22-3Z" fill="#cde6e7"/>
+<path d="M6 22l29 10q10 3 17 3v4H38L5 27Z" fill="#f5ead6"/>
+<path d="M26 19l5-3m-2 7 5-3m-1 6 4-2M4 39h48"/>
+<circle cx="4" cy="11" r="1.3" fill="#123344"/><circle cx="16" cy="4" r="1.3" fill="#123344"/>
+</svg></a>
+<nav>
+<a href="#lab">[[Lab|模拟]]</a><a href="#results">[[Results|结果]]</a><a href="#measure">[[Measure|测量]]</a><a href="#logbook">[[Log|记录]]</a>
+<button id="language" lang="zh-Hans">中文</button>
+</nav>
+</header>
+<main>
+<h1>[[Mud Tattoo|泥点纹身]]</h1>
+<p class="lead">[[Can fewer spots leave wetter trousers? Replay the same simulated splash with a different shoe motion or heel shape.|泥点少了，裤腿就更干净吗？让同一组模拟水滴分别换一种释放速度和后跟形状。]]</p>
+<noscript>This offline reader needs JavaScript. 请启用 JavaScript。</noscript>
+<div class="lab" id="lab">
+<section class="figure" aria-label="Comparison">
+<div class="row toolbar">
+<div class="choices" id="sizes" role="group" aria-label="Shoe">
+<button data-shoe="trainer" aria-pressed="true">[[Trainer|运动鞋]]</button><button data-shoe="flat" aria-pressed="false">[[Everyday flat|日常平底鞋]]</button></div>
+<div class="clockset"><output id="clock" aria-live="off">000 ms</output>
+<button id="play" class="play"><svg width="13" height="16" viewBox="0 0 13 16" fill="currentColor" aria-hidden="true"><path id="playIcon" d="M1 1L12 8 1 15Z"/></svg><span id="playWord">Play</span></button></div>
+</div>
+<div class="twins">
+<div><div class="traceName"><i class="sample"></i>[[Reference|原始条件]]</div><canvas id="left" width="976" height="640" role="img" aria-describedby="dynamic"></canvas></div>
+<div><div class="traceName"><i class="sample change"></i><span id="trialName"></span></div><canvas id="right" width="976" height="640" role="img" aria-describedby="dynamic"></canvas></div>
+</div>
+<div class="keys"><span><i class="heelDot"></i>[[Heel|后跟]]</span><span><i class="toeDot"></i>[[Forefoot|前掌]]</span><span><i class="topLine"></i>[[Highest edge|最高边缘]]</span></div>
+<table class="current">
+<caption class="screenonly">[[Both cards at the selected instant|选定时刻的双卡数据]]</caption>
+<thead><tr><th>[[At this instant|此刻]]</th><th>[[Marks|点数]]</th><th>[[Area|面积]] (mm²)</th><th>[[Top|最高点]] (mm)</th></tr></thead>
+<tbody><tr><th>[[Reference|原始]]</th><td id="nA"></td><td id="aA"></td><td id="hA"></td></tr>
+<tr><th>[[Change|改动]]</th><td id="nB"></td><td id="aB"></td><td id="hB"></td></tr></tbody>
+</table>
+<input id="slider" type="range" min="0" max="700" value="700" step="5" aria-label="Time in milliseconds">
+<div class="row jumps" role="group" aria-label="Replay position">
+<button data-ms="0">[[Release|释放]]</button>
+<button data-ms="80">[[Forefoot|前掌开始]]</button>
+<button data-ms="180">180 ms</button>
+<button data-ms="end">[[Final marks|最终落点]]</button>
+</div>
+<p class="legend">[[Two fixed cards stand in for trouser legs. The side view flattens depth. The strips show actual hits with enlarged dots. Read height from the bottom of each strip.|用两张固定的卡代表裤腿。侧视图折叠了前后层次，旁边两条卡片只画命中点，点已放大。高度从卡片下沿算起。]]</p>
+<p id="dynamic" class="screenonly"></p>
+</section>
+<section class="controls" aria-label="Experiment">
+<div class="row"><h2>[[What changes?|改变什么？]]</h2><button id="reset" class="link">[[Reset|重置]]</button></div>
+<div class="choices" id="changes" role="group" aria-label="Comparison">
+<button data-arm="motion" aria-pressed="true">[[Motion|动作]]</button><button data-arm="edge" aria-pressed="false">[[Heel shape|后跟形状]]</button><button data-arm="both" aria-pressed="false">[[Both|两者]]</button>
+</div>
+<div class="adjust" id="motionInfo">
+<label for="heel">[[Heel launch speed|后跟释放速度]]<output id="heelVal"></output></label>
+<input type="range" id="heel" min="60" max="110" value="70" step="5">
+<label for="toe">[[Forefoot launch speed|前掌释放速度]]<output id="toeVal"></output></label>
+<input type="range" id="toe" min="60" max="110" value="100" step="5">
+<p>[[100% keeps the reference drop speed. These settings describe the rig. Keep your normal stride.|100% 代表原始水滴速度。这是台架设置，日常仍按自然步态行走。]]</p>
+</div>
+<div class="adjust" id="edgeInfo" hidden>
+<label for="radius">[[Edge radius|后跟圆角半径]]<output id="radiusVal"></output></label>
+<input type="range" id="radius" min="0" max="8" value="8" step="2">
+<label for="groove">[[Groove angle|沟槽角度]]<output id="grooveVal"></output></label>
+<input type="range" id="groove" min="-24" max="24" value="0" step="12">
+<p>[[Positive grooves point toward the far lane. Water following a curve or groove is a hypothesis. Test it below.|正角度朝向远卡一侧。水滴是否跟随圆角和沟槽改变方向仍待验证，可在下方切换假设。]]</p>
+</div>
+<table class="scores"><caption>[[After the last drop|所有水滴落定后]]</caption>
+<thead><tr><th>[[Both cards|两卡合计]]</th><th>[[Before|原始]]</th><th>[[After|改动]]</th></tr></thead>
+<tbody><tr><th>[[Marks|点数]]</th><td id="bN"></td><td id="cN"></td></tr><tr><th>[[Area|面积]] (mm²)</th><td id="bA"></td><td id="cA"></td></tr>
+<tr><th>[[Top|最高点]] (mm)</th><td id="bH"></td><td id="cH"></td></tr>
+<tr><th>[[High misses|高处未中]]</th><td id="bO"></td><td id="cO"></td></tr></tbody></table>
+<p class="finding" id="finding" aria-live="polite"></p>
+<button id="exception" class="outline"></button>
+<p id="exampleNote"></p>
+</section>
+</div>
+<section class="explore">
+<div class="row"><div><h2>[[Follow a drop|追踪水滴]]</h2><p id="caseNote"></p></div>
+<div class="row example"><label for="case">[[Case|样本]]<input type="number" id="case" value="73" min="1" max="512"></label>
+<button class="outline" id="next">[[Next|下一组]]</button><button id="export" class="link">[[Flight CSV|轨迹 CSV]]</button></div></div>
+<div class="meta"><label class="check"><input type="checkbox" id="misses" checked>[[Show missed paths|显示未命中轨迹]]</label>
+<label for="source">[[Highlight|突出显示]]<select id="source"><option value="both">[[Both sources|两个来源]]</option><option value="heel">[[Heel|后跟]]</option><option value="toe">[[Forefoot|前掌]]</option></select></label></div>
+<p>[[High misses cross either plane above its lower edge but hit neither card. Highlighting one source leaves both in the totals. Some arcs run outside the side view.|高处未中指水滴从至少一张卡下沿以上穿过所在平面，但没有击中任何一张卡。高亮只影响显示，数字仍统计两个来源。部分轨迹超出侧视图。]]</p>
+<details id="advanced"><summary>[[Test the assumptions|检验模型假设]]</summary>
+<p>[[These overrides change both trials together. With no steering, changing the heel shape should do nothing. Reverse steering to put the design at risk.|覆盖设置会同时作用于两次模拟。关闭导流后，后跟形状应不再起作用。反向导流可测试假设错误时的结果。]]</p>
+<div class="sliders">
+<label for="steer">[[Steering|导流]]<select id="steer"><option value="case">[[As drawn|样本设定]]</option><option value="zero">[[None|关闭]]</option><option value="reverse">[[Reverse|反向]]</option></select></label>
+<div><label for="fraction">[[Heel probability|后跟概率]]<output id="fractionVal"></output></label><input type="range" id="fraction" min="0" max="100" step="1"></div>
+<div><label for="gap">[[Lane gap|横向间距]]<output id="gapVal"></output></label><input type="range" id="gap" min="75" max="175" step="5"></div>
+<button id="restore" class="link">[[Restore this case|恢复本组参数]]</button>
+</div>
+<p id="barrier"></p>
+</details>
+</section>
+<section class="report" id="results">
+<div class="article"><h2>[[Where the water went|水去了哪里]]</h2>
+<p>[[If your heels lift inside your shoes, check the fit and usual fastenings somewhere dry. Choose secure footwear and a clear route. Keep your natural gait. Never cut the tread or deliberately loosen a shoe for a comparison.|如果鞋跟常常脱脚，在干燥处检查合脚程度和日常系带。优先选择稳妥的鞋和路线，保持自然步态。不要切割鞋底或故意穿松鞋来做对比。]]</p>
+<p>[[A small walking study linked fit with spot count. A separate video study of one person in sandals showed water leaving both the back edge and the ball of the foot. We model these paths separately. Nobody walked for this study.|一项初步研究发现合脚程度和泥点数量有关。另一项对一名穿凉鞋者的拍摄观察到了后跟和前掌两条路径。本研究分别建模，尚未开展真人试验。]]</p>
+<p>[[One drop can make a new mark or join two old ones. We count touching patches once, measure their combined footprint once and take the upper edge of the highest patch. Dry cards score zero.|一滴水可以新添一个点，也可以把原来两点连起来。相连的湿斑只算一个点，重叠面积只算一次，最高点取湿斑上缘。干卡三项都记零。]]</p>
+<a href="https://github.com/AlexYeh-Z/mud-tattoo/blob/v1.0.0/docs/SOURCES.md">[[Sources and limits on GitHub|GitHub 文献和边界]]</a>
+</div>
+<div class="evidence">
+<div class="row"><div class="choices" role="group" aria-label="Results by shoe">
+<button data-result="trainer" aria-pressed="true">[[Trainer|运动鞋]]</button><button data-result="flat" aria-pressed="false">[[Everyday flat|日常平底鞋]]</button></div>
+<select id="phase" aria-label="Simulation set"><option value="holdout">[[512 holdouts|512 组留出]]</option><option value="stress">[[192 stress tests|192 组压力测试]]</option></select></div>
+<table id="means"><caption>[[Model means. Each row replays the same cases. Top is measured up from the bottom of the cards.|模型均值。各行重放同一批样本，最高点从卡片下沿起算。]]</caption>
+<thead><tr><th>[[Trial|对照]]</th><th>[[Marks|点数]]</th><th>[[Area|面积]] (mm²)</th><th>[[Top|高度]] (mm)</th></tr></thead><tbody id="meanRows"></tbody></table>
+<p id="mixture"></p><p id="riskNote"></p>
+<p>[[The alternate set widens the range of sizes, card positions and source shares. Steering can reverse. These are hypothetical cases, with no estimate of how often they occur in real life.|压力测试扩大了粒径、卡片位置和来源占比范围，并允许导流方向反转。样本都是假设情景，不能推算现实中的发生概率。]]</p>
+</div>
+</section>
+<section id="measure" class="field">
+<div class="article"><h2>[[Measure a card|测量样卡]]</h2>
+<p>[[Use a flat, pale 100 × 360 mm card with dark marks. Photograph it upright in even light. Keep rulers, labels and shadows outside the edges. A straight crop works best. Photos stay in memory on this device.|使用平整浅色、带深色斑点的 100 × 360 毫米样卡。在均匀光线下竖直拍摄，把尺子、标签和阴影排除在卡片外。尽量正对裁切。照片只在本设备内存中处理。]]</p>
+<div class="buttons"><button id="openPhoto" class="primary">[[Choose photo|选择照片]]</button><button id="sample" class="outline">[[Try sample|试用样卡]]</button>
+<button id="clearPhoto" class="link" disabled>[[Clear|清除]]</button></div>
+<input id="photo" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+<p id="photoName" role="status"></p>
+<div id="tools" hidden>
+<div class="choices"><button id="full" aria-pressed="true">[[Whole frame|整幅为卡]]</button><button id="corners" aria-pressed="false">[[Mark corners|点选四角]]</button><button class="link" id="undo" disabled>[[Undo|撤回]]</button></div>
+<p id="cornerHelp"></p>
+<details id="coords"><summary>[[Enter four corners in pixels|输入四角像素坐标]]</summary>
+<p>[[Use x,y pairs from the top left clockwise. Separate corners with spaces. Coordinates start at the upper left corner of the image.|从卡片左上角起顺时针输入四组 x,y，用空格分开。原点位于照片左上角。]]</p>
+<label for="points">[[Corners|角点]]</label><textarea id="points" rows="2" spellcheck="false" autocomplete="off"></textarea>
+<button class="link" id="rectify">[[Apply corners|应用坐标]]</button></details>
+<div class="adjust">
+<label for="dark">[[Darkness cutoff|灰度阈值]]<output id="darkVal">148</output></label><input type="range" min="40" max="230" value="148" id="dark">
+<label for="minarea">[[Smallest mark|最小斑点]]<output id="minareaVal">0.5 mm²</output></label><input type="range" min=".25" max="4" step=".25" value=".5" id="minarea">
+</div>
+<p>[[Raise the cutoff to include fainter marks. Set it on a blank and a known mark first, then keep both sliders fixed across the pair. Poor light or textured cloth can fool the mask.|提高阈值可纳入更浅的点。先用空白和已知斑点校准，同一配对固定两个滑块。光线不足或布料纹理会造成误识别。]]</p></div>
+<p id="photoError" class="error" role="alert"></p>
+</div>
+<div class="evidence">
+<div id="emptyPhoto">
+<h3>[[Six stains, five marks|六处着色，五个点]]</h3>
+<svg viewBox="0 0 460 146" role="img" aria-label="Two touching circles form one mark">
+<g stroke="#8ba7ab" fill="#fff"><rect x="3" y="10" width="208" height="125"/><rect x="248" y="10" width="208" height="125"/></g>
+<g fill="#66452b" id="pattern"><circle cx="38" cy="88" r="12"/><circle cx="64" cy="42" r="7"/><circle cx="117" cy="75" r="20"/><circle cx="139" cy="78" r="13"/><circle cx="165" cy="32" r="8"/><circle cx="177" cy="109" r="5"/></g>
+<g fill="#08705d"><circle cx="283" cy="88" r="12"/><circle cx="309" cy="42" r="7"/><circle cx="362" cy="75" r="20"/><circle cx="384" cy="78" r="13"/><circle cx="410" cy="32" r="8"/><circle cx="422" cy="109" r="5"/></g>
+<path d="M248 24h208" stroke="#974600" stroke-width="1.8" stroke-dasharray="4 4"/>
+</svg>
+<p>[[The middle stains join. The line touches the highest edge. Try the synthetic card to see how changing the threshold can lose the faintest mark.|中间两处连成一片。横线标出最高边缘。试用合成样卡，观察最浅的斑点何时会因阈值变化而消失。]]</p>
+</div>
+<div id="previews" hidden>
+<div class="images"><figure><figcaption id="inTitle"></figcaption><canvas id="original" role="img" aria-label="Input card"></canvas></figure>
+<figure><figcaption>[[Detected|识别结果]]</figcaption><canvas id="mask" role="img" aria-label="Detected marks" width="400" height="1440"></canvas></figure></div>
+<div id="measurement" hidden>
+<table><thead><tr><th>[[Cutoff|阈值]]</th><th>[[Marks|点数]]</th><th>[[Area|面积]] (mm²)</th><th>[[Top|最高点]] (mm)</th></tr></thead><tbody id="bands"></tbody></table>
+<p id="quality" role="status"></p>
+<button class="link" id="cardCSV">[[Card CSV|样卡 CSV]]</button>
+<button class="link" id="spotsCSV">[[Individual marks CSV|逐点 CSV]]</button>
+</div>
+</div>
+</div>
+</section>
+<section class="field" id="logbook">
+<div class="article">
+<h2>[[Keep a paired log|配对记录]]</h2>
+<p>[[On a dry bench, use clean water, a contained fixture and a fresh pair of cards. Compare A with B in the printed order. Change just the indicated setting. Never wear the specimens. Keep everyday trip notes separate.|在干燥工作台上用清水、封闭夹具和新卡测试，按指定顺序比较 A 和 B。只改变选定的条件。试件不可穿戴，日常通勤另表记录。]]</p>
+<p>[[A valid dry trial has three zeros per card. Mark clipped results, stops and bad images. The comparison needs two complete, unclipped trials. A blank row stays missing.|确认干燥时，每张卡填三个零。记下截断、中止和无效照片。只有完整、未截断的两次试验才能配对。空白行保留为缺失。]]</p>
+<div class="links">
+<a href="https://github.com/AlexYeh-Z/mud-tattoo/blob/v1.0.0/docs/PROTOCOL.md">[[Full protocol on GitHub|GitHub 完整流程]]</a>
+<button id="trips" class="link">[[Trip CSV|通勤表]]</button></div>
+</div>
+<div class="evidence">
+<div class="row"><label for="logShoe">[[Shoe|鞋型]]<select id="logShoe"><option value="trainer">[[Trainer|运动鞋]]</option><option value="flat">[[Flat|平底鞋]]</option></select></label>
+<label for="contrast">[[Change B|B 改动]]<select id="contrast"><option value="heel">[[Heel speed|后跟速度]]</option><option value="forefoot">[[Forefoot speed|前掌速度]]</option><option value="split">[[Split|两处减速]]</option><option value="round">[[Radius|圆角]]</option><option value="groove">[[Groove|沟槽]]</option><option value="sham">[[Repeat A|重复 A]]</option></select></label></div>
+<div class="buttons"><button class="outline" id="blank">[[Blank CSV|空白表]]</button><button class="primary" id="load">[[Read CSV|读取 CSV]]</button><button class="link" id="demo">[[Try demo log|查看演示记录]]</button>
+<input type="file" id="file" accept=".csv,text/csv" hidden></div>
+<p>[[Fill the two card measurements in the blank CSV. Use ok, clip, stop or bad as the status. Outside counts are optional. The template selectors affect new sheets only.|将两张样卡的测量结果填入空白 CSV。状态填写 ok、clip、stop 或 bad。外围点数可选。上方设置只影响新模板。]]</p>
+<div id="log" class="reportout" aria-live="polite"></div>
+</div>
+</section>
+</main>
+<footer><span>[[Mud Tattoo · Offline edition|泥点纹身 · 离线版]] 1.0.0</span>
+<a href="https://github.com/AlexYeh-Z/mud-tattoo">GitHub</a><a href="#top">[[Back to top|回到顶部]]</a>
+</footer>
+<script>@@JS@@</script>
+</body>
+</html>

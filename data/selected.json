@@ -1,0 +1,42 @@
+{
+  "trainer": {
+    "motion": {
+      "heel": 70,
+      "toe": 100,
+      "radius": 0,
+      "groove": 0
+    },
+    "design": {
+      "heel": 100,
+      "toe": 100,
+      "radius": 8,
+      "groove": 0
+    },
+    "free": {
+      "heel": 100,
+      "toe": 100,
+      "radius": 8,
+      "groove": -24
+    }
+  },
+  "flat": {
+    "motion": {
+      "heel": 70,
+      "toe": 100,
+      "radius": 0,
+      "groove": 0
+    },
+    "design": {
+      "heel": 100,
+      "toe": 100,
+      "radius": 0,
+      "groove": 0
+    },
+    "free": {
+      "heel": 100,
+      "toe": 100,
+      "radius": 8,
+      "groove": -24
+    }
+  }
+}

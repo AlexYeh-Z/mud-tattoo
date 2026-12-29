@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please cite the version, input set, shoe, case ID and comparison."
+title: "Mud Tattoo — A numerical study of shoe motion, heel geometry and two paths for spray"
+authors:
+  - name: "Mud Tattoo contributors"
+type: software
+version: 1.0.0
+license: MIT
+repository-code: "https://github.com/AlexYeh-Z/mud-tattoo"
+url: "https://github.com/AlexYeh-Z/mud-tattoo/releases/tag/v1.0.0"
+keywords:
+  - everyday physics
+  - footwear
+  - droplets
+  - image measurement
+  - reproducible research

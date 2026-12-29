@@ -1,0 +1,5 @@
+source,trip,shoe,surface,rain,minutes,hold,leg,face,status,count,area_mm2,top_mm
+trip,1,,,,,,left,front,,,,
+trip,1,,,,,,left,back,,,,
+trip,1,,,,,,right,front,,,,
+trip,1,,,,,,right,back,,,,

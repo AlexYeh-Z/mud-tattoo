@@ -1,0 +1,13 @@
+source,shoe,contrast,pair,order,arm,status,near_n,near_mm2,near_top_mm,far_n,far_mm2,far_top_mm,outside_n
+demo,trainer,heel,1,AB,A,ok,14,64,212,3,17,98,6
+demo,trainer,heel,1,AB,B,ok,11,54,158,3,17,98,5
+demo,trainer,heel,2,BA,B,ok,12,76,131,1,3,52,5
+demo,trainer,heel,2,BA,A,ok,13,67,218,1,3,52,5
+demo,trainer,heel,3,BA,B,ok,8,41,111,4,17,126,
+demo,trainer,heel,3,BA,A,ok,15,83,239,2,11,88,
+demo,trainer,heel,4,AB,A,ok,12,66,171,0,0,0,4
+demo,trainer,heel,4,AB,B,clip,6,50,360,1,3,34,7
+demo,trainer,heel,5,AB,A,stop,,,,,,,
+demo,trainer,heel,5,AB,B,bad,,,,,,,
+demo,trainer,heel,6,BA,B,ok,0,0,0,0,0,0,1
+demo,trainer,heel,6,BA,A,ok,1,5,45,0,0,0,2
